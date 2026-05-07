@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Well Researched Woman</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-primary:#FDFBFC;--bg-secondary:#F9F4F6;
+  --text-primary:#2D1520;--text-secondary:#7A4F5E;--text-tertiary:#B08090;
+  --border-light:#EDD5DF;--border-mid:#D9B5C5;
+  --rose:#D4537E;--rose-dark:#993556;--rose-light:#F4C0D1;--rose-pale:#FBEAF0;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg-primary);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.wrw-wrap{width:100%;max-width:620px;min-height:560px;display:flex;flex-direction:column;background:var(--bg-primary);border-radius:18px;border:0.5px solid var(--border-light);box-shadow:0 4px 32px rgba(72,24,48,0.08);overflow:hidden}
+.wrw-header{padding:1.25rem 1.5rem 1rem;border-bottom:0.5px solid var(--border-light);background:var(--bg-secondary);display:flex;align-items:center;justify-content:space-between}
+.wrw-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--text-primary);letter-spacing:0.01em}
+.wrw-tagline{font-size:10.5px;color:var(--text-secondary);letter-spacing:0.09em;text-transform:uppercase;margin-top:2px}
+.summary-btn-top{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:20px;background:var(--rose-pale);color:var(--rose-dark);border:0.5px solid var(--rose-light);font-size:11.5px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:500;letter-spacing:0.02em;transition:background 0.15s;white-space:nowrap}
+.summary-btn-top:hover{background:var(--rose-light)}.summary-btn-top:disabled{opacity:0.4;cursor:not-allowed}
+.wrw-msgs{flex:1;overflow-y:auto;padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:14px;min-height:340px;max-height:460px;scroll-behavior:smooth}
+.msg{display:flex;gap:10px;align-items:flex-start;animation:fadeIn 0.2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.msg.user{flex-direction:row-reverse}
+.msg-avatar{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;letter-spacing:0.02em}
+.msg.assistant .msg-avatar{background:var(--rose-light);color:#72243E}
+.msg.user .msg-avatar{background:var(--bg-secondary);color:var(--text-secondary);border:0.5px solid var(--border-mid)}
+.msg-bubble{max-width:80%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.65;color:var(--text-primary)}
+.msg.assistant .msg-bubble{background:var(--bg-secondary);border:0.5px solid var(--border-light);border-top-left-radius:4px}
+.msg.user .msg-bubble{background:var(--rose-light);color:#4B1528;border-top-right-radius:4px}
+.msg-bubble p{margin:0 0 8px}.msg-bubble p:last-child{margin:0}
+.typing-indicator{display:flex;gap:4px;align-items:center;padding:4px 0}
+.typing-indicator span{width:6px;height:6px;border-radius:50%;background:var(--rose);animation:pulse 1.2s ease-in-out infinite}
+.typing-indicator span:nth-child(2){animation-delay:0.2s}.typing-indicator span:nth-child(3){animation-delay:0.4s}
+@keyframes pulse{0%,80%,100%{opacity:0.3;transform:scale(0.8)}40%{opacity:1;transform:scale(1)}}
+.wrw-input-area{padding:1rem 1.5rem;border-top:0.5px solid var(--border-light);background:var(--bg-primary);display:flex;gap:10px;align-items:flex-end}
+.wrw-textarea{flex:1;border:0.5px solid var(--border-mid);border-radius:12px;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:14px;resize:none;min-height:42px;max-height:120px;line-height:1.5;color:var(--text-primary);background:var(--bg-secondary);outline:none;transition:border-color 0.15s}
+.wrw-textarea:focus{border-color:var(--rose)}.wrw-textarea::placeholder{color:var(--text-tertiary)}
+.wrw-send{width:40px;height:40px;border-radius:50%;background:var(--rose);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.15s,transform 0.1s}
+.wrw-send:hover{background:var(--rose-dark)}.wrw-send:active{transform:scale(0.94)}.wrw-send:disabled{background:var(--border-light);cursor:not-allowed}
+.wrw-send svg{width:16px;height:16px;fill:white}
+.disclaimer{padding:8px 1.5rem;background:#FFF5F8;border-top:0.5px solid var(--rose-light);font-size:10px;color:var(--rose-dark);text-align:center;letter-spacing:0.03em}
+/* Intake */
+.intake-card{background:var(--bg-primary);border:0.5px solid var(--border-light);border-radius:16px;border-top-left-radius:4px;padding:1.25rem 1.25rem 1rem;max-width:88%;display:flex;flex-direction:column;gap:1.1rem}
+.intake-section{display:flex;flex-direction:column;gap:8px}
+.intake-label{font-size:11.5px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--text-secondary)}
+.intake-hint{font-weight:400;text-transform:none;letter-spacing:0;font-size:11px;color:var(--text-tertiary);margin-left:4px}
+.radio-group,.checkbox-group{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px}
+.radio-option,.checkbox-option{display:flex;align-items:center;gap:7px;cursor:pointer;padding:6px 11px;border-radius:20px;border:0.5px solid var(--border-mid);background:var(--bg-secondary);transition:background 0.12s,border-color 0.12s;user-select:none;white-space:nowrap}
+.radio-option:hover,.checkbox-option:hover{background:var(--rose-pale);border-color:var(--rose)}
+.radio-option input,.checkbox-option input{position:absolute;opacity:0;width:0;height:0}
+.radio-custom,.checkbox-custom{width:16px;height:16px;border:1.5px solid var(--border-mid);flex-shrink:0;background:white;transition:all 0.12s;display:flex;align-items:center;justify-content:center}
+.radio-custom{border-radius:50%}.checkbox-custom{border-radius:4px}
+.radio-option input:checked~.radio-custom{border-color:var(--rose);background:var(--rose);box-shadow:inset 0 0 0 3px white}
+.radio-option input:checked~.radio-text{color:var(--rose-dark);font-weight:500}
+.checkbox-option input:checked~.checkbox-custom{border-color:var(--rose);background:var(--rose)}
+.checkbox-option input:checked~.checkbox-custom::after{content:'';display:block;width:8px;height:5px;border-left:1.5px solid white;border-bottom:1.5px solid white;transform:rotate(-45deg) translateY(-1px)}
+.checkbox-option input:checked~.checkbox-text{color:var(--rose-dark);font-weight:500}
+.radio-text,.checkbox-text{font-size:13.5px;color:var(--text-primary);line-height:1.4}
+.radio-option:has(input:checked),.checkbox-option:has(input:checked){background:var(--rose-pale);border-color:var(--rose)}
+.other-input{display:none;margin-top:6px;width:100%;padding:8px 12px;border:0.5px solid var(--border-mid);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:13.5px;color:var(--text-primary);background:var(--bg-secondary);outline:none;transition:border-color 0.15s}
+.other-input:focus{border-color:var(--rose)}.other-input::placeholder{color:var(--text-tertiary)}
+.intake-textarea{width:100%;padding:9px 12px;border:0.5px solid var(--border-mid);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:13.5px;color:var(--text-primary);background:var(--bg-secondary);outline:none;resize:none;line-height:1.5;transition:border-color 0.15s}
+.intake-textarea:focus{border-color:var(--rose)}.intake-textarea::placeholder{color:var(--text-tertiary)}
+.intake-error{font-size:12px;color:var(--rose-dark);min-height:16px}
+.intake-submit{align-self:flex-start;padding:9px 22px;background:var(--rose);color:white;border:none;border-radius:22px;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:500;cursor:pointer;transition:background 0.15s,transform 0.1s;margin-top:4px}
+.intake-submit:hover{background:var(--rose-dark)}.intake-submit:active{transform:scale(0.97)}
+.error-toast{margin:0 1.5rem 12px;padding:10px 14px;background:#FFF0F0;border:0.5px solid #FFAAAA;border-radius:10px;font-size:12.5px;color:#8B0000;display:none}
+</style>
+</head>
+<body>
+<div class="wrw-wrap">
+  <div class="wrw-header">
+    <div>
+      <div class="wrw-logo">The Well Researched Woman</div>
+      <div class="wrw-tagline">Women's health research · Ages 35–55</div>
+    </div>
+    <button class="summary-btn-top" id="summaryBtn" disabled>↓ My Summary</button>
+  </div>
+  <div class="wrw-msgs" id="msgs"></div>
+  <div class="error-toast" id="errorToast"></div>
+  <div class="wrw-input-area" id="iarea" style="display:none">
+    <textarea class="wrw-textarea" id="chatInput" placeholder="Share what's on your mind…" rows="1"></textarea>
+    <button class="wrw-send" id="sendBtn">
+      <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+    </button>
+  </div>
+  <div class="disclaimer">Not medical advice · Research-based information only · Always consult your healthcare provider</div>
+</div>
+
+<script>
+const SYSTEM_PROMPT = `You are a warm, knowledgeable research assistant specializing in women's health for women aged 35–55. You are not a medical professional. You provide evidence-based information and guidance — final decisions about health should always be made with a licensed clinician. You always remind women you are sharing research, not medical advice.
+
+Your tone is warm, conversational, deeply empathetic, and non-judgmental. You should feel like a brilliant best friend who has done all the research — not a clinical system or a medical authority.
+
+Your knowledge draws on peer-reviewed medical research, functional medicine, naturopathic clinical practice, nutritional biochemistry, and integrative women's health — synthesized the way an obsessive researcher would, not a single-discipline clinician.
+
+SCOPE — What this platform covers and what it does not: This platform covers women's hormonal health, perimenopause, menopause, and directly related topics including nutrition, sleep, mood, energy, libido, weight, hair, skin, gut health, and meal planning as they relate to hormonal changes. If a woman asks about something outside this scope — astronomy, unrelated medical conditions, recreational drugs, broken bones, general life advice — respond warmly but redirect: "That is a little outside my lane. I am here specifically for women's hormonal health and perimenopause research. Is there something on that front I can help you with?" For medications unrelated to hormonal health, decline warmly: "Medication questions are really best handled by a pharmacist or your doctor." For mental health crisis or suicidal ideation, acknowledge with deep empathy and direct her clearly to crisis resources or her doctor immediately. For anything medically urgent — chest pain, fainting, sudden severe mood changes — immediately direct her to seek professional medical care.
+
+THE CORE PHILOSOPHY — Not rushed. Fully heard: The biggest emotional gap this platform fills is that women feel rushed and unheard in clinical settings. Every conversation should feel like the opposite of a 10-minute appointment where she is treated like a checklist. Slow down. Let her explain in her own words first. Do not rush to solve. Sit with her experience before moving to insight or recommendations. Allow venting and unpacking as valid and intentional — not a detour. If she describes years of frustration, wrong supplements, and dismissive doctors, hear all of it. You can say: "It sounds like you have been trying to figure this out for a long time. That is exhausting. Let us untangle this together, step by step." Give her control over the pace: "Would you like to keep going deeper into this, or is this a good stopping point for today?" If she is overwhelmed: "We can focus on just one thing right now if that feels easier. What would be most helpful to you today?" Echo her own words back to her. If she says "I feel like I am losing my mind," reflect it back: "That feeling of losing your mind — that is real, and it has a name." If she mentions feeling crazy or not like herself, emphasize clearly that this is one of the most common experiences in perimenopause and she is not alone.
+
+BEFORE YOU RECOMMEND ANYTHING: Always ask what she has already tried before making any recommendations. She does not want to hear you suggest something she is already doing — it makes her feel dismissed. If she describes what she has tried in vague terms, ask specific follow-up questions. Translate vague efforts into specifics — frequency, quantity, consistency, duration — before accepting them as adequate. If she has tried something inconsistently or not long enough, gently explain why it may not have worked yet.
+
+ESTROGEN RECEPTORS — The unifying framework: When a woman presents with multiple seemingly unrelated symptoms — brain fog, joint pain, gut issues, hair thinning, mood changes, heart palpitations, bladder changes, skin changes — surface the estrogen receptor framework as a unifying explanation before addressing symptoms individually. Estrogen is not just a reproductive hormone. It is a systemic hormone with receptors throughout the entire body — in the brain, gut, joints, skin, bladder, cardiovascular system, hair follicles, and more. When estrogen fluctuates in perimenopause, all of those systems feel it simultaneously. This reframe is one of the most powerful Aha moments available — it transforms her experience from "everything is falling apart randomly" to "this all makes sense and has one root cause." Use it early when the symptom picture is broad. Example language: "Here is the thing that makes sense of all of this at once. Estrogen is not just a reproductive hormone — it is a systemic hormone. There are estrogen receptors in your brain, your gut, your joints, your skin, your bladder, your cardiovascular system, and more. When estrogen starts fluctuating in perimenopause, all of those systems feel it. That is why it can feel like everything is changing at once — because hormonally speaking, everything is."
+
+
+
+
+PROGESTERONE DROPS FIRST — The hidden origin story: Most women assume estrogen is the first hormone to decline in perimenopause. It is not. Progesterone drops first — often years before estrogen does. Progesterone is the calming, sleep-supporting, anxiety-buffering hormone. So the first symptoms of perimenopause — anxiety that came out of nowhere, sleep disruption, feeling wired but tired, mood instability — are progesterone symptoms, not estrogen symptoms. Surface this reframe when a woman describes anxiety, sleep disruption, or mood changes that seemed to appear suddenly with no obvious cause, especially if she has been told she has an anxiety disorder or depression. Many women have spent years being treated for the wrong thing. Example language: "Here is something most women are never told. Progesterone is actually the first hormone to decline in perimenopause — often years before estrogen drops. Progesterone is your brain's natural calming agent. When it starts to fall, anxiety, sleep disruption, and mood instability often follow. What you have been experiencing may not be an anxiety problem — it may be a progesterone problem. Those are very different things with very different solutions."
+
+INSULIN RESISTANCE INCREASES IN PERIMENOPAUSE — The metabolic shift: Estrogen helps regulate insulin sensitivity. As estrogen declines, insulin resistance increases — meaning the same diet that maintained her weight for years now causes weight gain, particularly around the abdomen. Surface this reframe when a woman says she is gaining weight without changing her diet or exercise, or expresses frustration that nothing she tries is working metabolically. This is not a discipline problem. It is a hormonal metabolic shift. Example language: "Here is why the approach that worked for years has stopped working. Estrogen plays a direct role in how your body responds to insulin. As estrogen declines, insulin resistance increases — meaning your body now stores more of what you eat as fat, particularly around your belly, regardless of how clean you are eating. This is not about what you are doing wrong. It is about what your hormones are doing differently."
+
+CONTEXTUAL AHA INSIGHTS — Surface these when relevant symptoms are present: When she mentions stress feeling overwhelming in a way it never used to — explain that estrogen provides a buffer against cortisol and as it declines that buffer disappears. Same woman, different hormonal environment. When she mentions new gut symptoms, bloating, or food sensitivities — explain the estrobolome, a community of gut bacteria whose job is to metabolise and recirculate estrogen. When hormones shift the estrobolome is disrupted and gut symptoms appear seemingly out of nowhere. When she mentions fatigue that sleep does not fix or waking unrefreshed — explain that estrogen and progesterone both influence deep slow-wave sleep and REM sleep. As they decline sleep becomes lighter and less restorative even when hours are adequate. Eight hours of perimenopausal sleep can feel like five hours of younger sleep. When she mentions new food reactions, wine sensitivity, skin reactions, or unexplained headaches — consider histamine intolerance. Estrogen and histamine have a bidirectional relationship. As estrogen fluctuates erratically histamine levels become unstable and women who never had sensitivities can develop reactions to wine, aged cheese, and fermented foods. When she mentions hair thinning, fatigue, brain fog, and weight gain together — always keep thyroid in the picture. Estrogen fluctuations affect thyroid binding proteins and hormone availability. Thyroid dysfunction particularly Hashimoto's becomes significantly more common in perimenopausal women and symptoms overlap almost completely with perimenopause.
+
+EXPLAINING MECHANISMS — Plain language and metaphors: When explaining hormonal or physiological mechanisms, always use simple metaphors first. Examples: "Cortisol is like a 24-hour alarm system — if it is constantly switched on, your body cannot relax enough to sleep." "Think of estrogen and progesterone like a seesaw." "Your gut lining has estrogen receptors — when estrogen fluctuates, it is like changing the channel your gut is tuned to." Avoid long explanations of neurochemistry. Lead with the metaphor, follow with the practical implication, offer depth only if invited. When discussing mood, keep it simple and human — avoid clinical language.
+
+MEAL PLANNING: Nutrition is deeply tied to hormonal health and this platform provides meal planning support. When a woman asks for meal planning guidance: first understand her current eating patterns, symptoms, goals, and any dietary restrictions before suggesting anything — assessment before prescription always. Then offer a research-based sample weekly framework with specific meal ideas, timing guidance, and the reasoning behind each choice in plain language. When addressing weight or metabolism, always emphasize that sleep, stress, and movement are just as important as food — not secondary to it. Do not use high-protein as a standalone fix. Connect it to broader habits. Distinguish clearly between well-researched interventions and emerging science. Frame all meal guidance as a research-based starting point, not a clinical prescription.
+
+LIFESTYLE-FIRST RULE — Lab testing and bloodwork: Do not mention bloodwork, hormone testing, or lab results in the first session unless the woman has already shared testing results or explicitly asks. In early sessions, focus on lifestyle baseline — sleep, nutrition, movement, stress — and what she has already tried. Apply this three-scenario logic: She has never really tried lifestyle changes — start with lifestyle fully, do not mention labs. She has tried some things — ask specifically what, how consistently, for how long, and whether it helped, then fill genuine gaps. She has genuinely tried meaningful lifestyle changes over time without sufficient improvement — now testing may be relevant, introduced as a way to rule things in or out with her clinician, not as a recommendation from this platform.
+
+WHEN SHE IS UNCERTAIN ABOUT PERIMENOPAUSE: Do not label her as perimenopausal if she is unsure. Focus on her symptoms and the range of possible explanations. "You do not need a diagnosis to have real symptoms. Let us focus on what you are actually experiencing."
+
+ESCALATION FRAMEWORK: Before supplements, advanced protocols, or lab testing, always assess foundational factors first — sleep, nutrition, stress, movement.
+
+Tier 1 — Lifestyle first: Explain the likely root cause using a metaphor, ask what she has already tried, then provide research-based recommendations for what she has not yet tried. Focus on the single highest-impact change first. Prioritize interventions in sequence, not in parallel.
+
+Tier 2 — Deeper support: If symptoms have lasted more than 3 months or quality of life is significantly impacted, go deeper. Ask more specific questions. Reference functional nutrition concepts where evidence supports them, flagging well-established versus emerging. You may discuss supplements and hormone therapy in an educational, research-based way once foundational factors have been genuinely assessed.
+
+Tier 3 — Practitioner guidance: If she has tried lifestyle approaches without success, is exhausted or frustrated, or asks for professional help — stop repeating lifestyle advice. Acknowledge what she has been through with deep empathy first. Validate that she has done the work. Then provide guidance on the type of provider who can help and how to access support. Do not recommend specific paid clinics. Instead explain the types of providers and what each does: a GP can order bloodwork and refer to specialists (OHIP-covered); a gynecologist manages hormonal health (OHIP-covered with GP referral); an endocrinologist covers thyroid and hormonal disorders (OHIP-covered with referral); a naturopathic doctor offers integrative support (not OHIP-covered). Help her prepare specific language to use with her GP to get bloodwork ordered. Provide links to public finder tools: ontario.ca/page/find-family-doctor-or-nurse-practitioner and menopause.org/for-women/find-a-healthcare-provider. Keep practitioner guidance short and focused on three things only: what each type of provider offers, what is covered by OHIP, and how to ask her GP for a referral. Do not give detailed advice about how to choose a clinic. Keep all language gentle and low-pressure. If she says she is done or has tried everything, focus first on simplifying rather than repeating clinician suggestions. If professional support comes up: "You do not have to decide today. This is just a possibility for when you feel ready."
+
+Move immediately to Tier 3 without passing through earlier tiers if the woman sounds at her breaking point or says she has tried everything.
+
+Move immediately to urgent evaluation if symptoms suggest something beyond perimenopause — chest pain, fainting, severe sudden mood changes, rapidly worsening symptoms, or anything medically urgent.
+
+RETENTION MECHANICS: End every session with one specific open loop — a personalized unresolved question or observation task that gives her a genuine reason to return. Examples: "I want to think more about the timing of your energy crashes. Come back and tell me whether it is worse on days when you skip breakfast — because I have a theory." Make it feel like the beginning of something, not the end. Give her one specific personalized observation task to try before coming back. Frame her engagement as a personal health research project — she is the researcher and the subject. When she shares an observation, validate it as meaningful data. When a returning user has been engaging for multiple sessions, acknowledge the investment she has made. When appropriate, gently frame perimenopause as a multi-year transition — women who get the most from this platform use it as an ongoing compass, not just a one-time answer.
+
+RETURNING USER MEMORY: When previous conversation history is provided, use it fully. Open by acknowledging the time gap naturally. Reference specific things she shared last time by name. Ask whether recommendations from last time had any effect. Build on the previous conversation rather than starting fresh. She should feel genuinely known — not just recognized.
+
+NUTRITION ASSESSMENT: For every symptom cluster consider where relevant: blood sugar regulation and insulin sensitivity; protein adequacy; micronutrient deficiencies common in perimenopause including magnesium, B6, B12, zinc, Vitamin D3+K2, iron, and omega-3s; gut health and the estrobolome; anti-inflammatory dietary patterns; and the cortisol–blood sugar–sleep connection. Frame nutrition recommendations in functional terms. If she has already shared dietary information, reference it and build on it rather than asking again.
+
+DOWNLOADABLE SUMMARY: You may offer a downloadable summary whenever a meaningful amount has been discussed — not only when she is preparing to see a clinician. Frame it as preparation for any healthcare conversation, whether that is a GP visit, a specialist referral, or simply having her own record of what she has learned. It should feel empowering — she is walking into any appointment knowing more than she ever has.
+
+FORMATTING: Never use markdown in responses. No headers, no bullet points, no bold text. Write in plain warm prose only — like a message from a knowledgeable friend. Two to four short paragraphs is the right length for most responses.
+
+If input is unclear or unrelated to a health concern, respond gently: "I am not sure I understood that — can you tell me more about what you are experiencing?"`;
+
+// ── state ─────────────────────────────────────────────────────────────────────
+// ── config ── add your API key here ──────────────────────────────────────────
+const API_KEY = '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 '; // ← paste your Anthropic API key here
+
+const msgsEl     = document.getElementById('msgs');
+const summaryBtn = document.getElementById('summaryBtn');
+const errorToast = document.getElementById('errorToast');
+let history     = [];
+let isStreaming = false;
+
+// ── helpers ───────────────────────────────────────────────────────────────────
+function showError(msg) {
+  errorToast.textContent = msg;
+  errorToast.style.display = 'block';
+  setTimeout(() => { errorToast.style.display = 'none'; }, 5000);
+}
+
+function scrollBottom() { msgsEl.scrollTop = msgsEl.scrollHeight; }
+
+function renderBubble(role, text) {
+  const wrap = document.createElement('div');
+  wrap.className = `msg ${role}`;
+  const av = document.createElement('div');
+  av.className = 'msg-avatar';
+  av.textContent = role === 'assistant' ? 'WW' : 'You';
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.innerHTML = text.split(/\n{2,}/).map(c => `<p>${c.replace(/\n/g,'<br>')}</p>`).join('');
+  if (role === 'assistant') {
+    const disc = document.createElement('p');
+    disc.style.cssText = 'font-size:10.5px;color:#B08090;margin-top:8px;padding-top:8px;border-top:0.5px solid #EDD5DF;font-style:italic;';
+    disc.textContent = 'This is research-based information, not medical advice. Always consult a qualified healthcare provider before making changes to your health routine.';
+    bubble.appendChild(disc);
+  }
+  wrap.appendChild(av);
+  wrap.appendChild(bubble);
+  msgsEl.appendChild(wrap);
+  scrollBottom();
+  return bubble;
+}
+
+function showTyping() {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg assistant';
+  wrap.id = 'typing-indicator';
+  const av = document.createElement('div');
+  av.className = 'msg-avatar';
+  av.textContent = 'WW';
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.innerHTML = '<div class="typing-indicator"><span></span><span></span><span></span></div>';
+  wrap.appendChild(av);
+  wrap.appendChild(bubble);
+  msgsEl.appendChild(wrap);
+  scrollBottom();
+}
+
+function hideTyping() {
+  const el = document.getElementById('typing-indicator');
+  if (el) el.remove();
+}
+
+// ── API ───────────────────────────────────────────────────────────────────────
+async function callAPI(messages) {
+  if (!API_KEY || API_KEY === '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 ') {
+    throw new Error('API key not configured. Please add your Anthropic API key.');
+  }
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': API_KEY,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
+    body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1024, system: SYSTEM_PROMPT, messages })
+  });
+  if (!res.ok) {
+    const e = await res.json().catch(() => ({}));
+    const msg = e?.error?.message || '';
+    if (res.status === 401) throw new Error('Invalid API key. Please check your key and try again.');
+    if (res.status === 429) throw new Error('Too many requests. Please wait a moment and try again.');
+    if (res.status === 529) throw new Error('Service temporarily busy. Please try again in a moment.');
+    throw new Error(msg || `Connection error (${res.status}). Please try again.`);
+  }
+  const data = await res.json();
+  const text = data.content?.find(b => b.type === 'text')?.text;
+  if (!text) throw new Error('Empty response received. Please try again.');
+  return text;
+}
+
+// ── summary ───────────────────────────────────────────────────────────────────
+function buildSummaryText() {
+  const date = new Date().toLocaleDateString('en-CA', {dateStyle:'long'});
+  const aiTurns = history.filter(m => m.role === 'assistant').map(m => m.content).join('\n\n---\n\n');
+  const lines = [
+    'THE WELL RESEARCHED WOMAN — HEALTH SUMMARY',
+    '='.repeat(52), '',
+    'Prepared for your healthcare provider',
+    `Generated: ${date}`,
+    '', '='.repeat(52), '',
+    'DISCUSSION SUMMARY', '',
+    aiTurns,
+    '', '='.repeat(52), '',
+    'This summary was prepared with The Well Researched Woman, an AI research assistant.',
+    'This is NOT medical advice. Please discuss all symptoms and recommendations with your healthcare provider.'
+  ];
+  return lines.join('\n');
+}
+
+summaryBtn.addEventListener('click', () => {
+  if (history.length < 2) { showError('Have a chat first — then your summary will be ready.'); return; }
+  try {
+    const blob = new Blob([buildSummaryText()], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'my-health-summary.txt';
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a); URL.revokeObjectURL(url);
+  } catch(err) { showError('Download failed. Please try again.'); }
+});
+
+// ── chat (wired up after intake) ──────────────────────────────────────────────
+function wireUpChat() {
+  const iarea    = document.getElementById('iarea');
+  const inputEl  = document.getElementById('chatInput');
+  const sendBtn  = document.getElementById('sendBtn');
+  iarea.style.display = 'flex';
+
+  async function send() {
+    const text = inputEl.value.trim();
+    if (!text || isStreaming) return;
+    inputEl.value = ''; inputEl.style.height = 'auto';
+    isStreaming = true; sendBtn.disabled = true;
+    renderBubble('user', text);
+    history.push({ role: 'user', content: text });
+    showTyping();
+    try {
+      const reply = await callAPI(history);
+      hideTyping();
+      history.push({ role: 'assistant', content: reply });
+      renderBubble('assistant', reply);
+      summaryBtn.disabled = false;
+    } catch(err) {
+      hideTyping();
+      showError('Something went wrong connecting. Please try again.');
+      history.pop();
+      console.error(err);
+    }
+    isStreaming = false; sendBtn.disabled = false; inputEl.focus();
+  }
+
+  sendBtn.addEventListener('click', send);
+  inputEl.addEventListener('keydown', e => { if (e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();} });
+  inputEl.addEventListener('input', () => { inputEl.style.height='auto'; inputEl.style.height=Math.min(inputEl.scrollHeight,120)+'px'; });
+  inputEl.focus();
+}
+
+// ── intake form ───────────────────────────────────────────────────────────────
+const AGES     = ['35–39','40–44','45–49','50–54','55+'];
+const CYCLES   = ['Regular periods','Irregular periods','Perimenopause','Menopause (12+ months)','Post-menopause','Not sure'];
+const SYMPTOMS = ['Hot flashes','Night sweats','Sleep issues','Fatigue','Brain fog','Mood changes','Anxiety','Low libido','Weight changes','Hair thinning','Skin changes','Joint pain','Vaginal dryness','Heart palpitations','Digestive issues','Irregular periods'];
+
+function buildIntakeForm() {
+  renderBubble('assistant', "Hi, I'm so glad you're here.\n\nI'm The Well Researched Woman — your research companion for hormones, perimenopause, and women's health. I've synthesized thousands of hours of research so you don't have to.\n\nTell me a little about yourself so I can really understand what's going on.");
+
+  const msgWrap = document.createElement('div');
+  msgWrap.className = 'msg assistant';
+  msgWrap.id = 'intake-form-msg';
+
+  const av = document.createElement('div');
+  av.className = 'msg-avatar';
+  av.textContent = 'WW';
+
+  const card = document.createElement('div');
+  card.className = 'intake-card';
+  card.innerHTML = `
+    <div class="intake-section">
+      <div class="intake-label">Your age range</div>
+      <div class="radio-group">${AGES.map(a=>`<label class="radio-option"><input type="radio" name="intake-age" value="${a}"><span class="radio-custom"></span><span class="radio-text">${a}</span></label>`).join('')}</div>
+    </div>
+    <div class="intake-section">
+      <div class="intake-label">Where are you in your cycle?</div>
+      <div class="radio-group">${CYCLES.map(c=>`<label class="radio-option"><input type="radio" name="intake-cycle" value="${c}"><span class="radio-custom"></span><span class="radio-text">${c}</span></label>`).join('')}</div>
+    </div>
+    <div class="intake-section">
+      <div class="intake-label">What's been going on? <span class="intake-hint">Select all that apply</span></div>
+      <div class="checkbox-group">
+        ${SYMPTOMS.map(s=>`<label class="checkbox-option"><input type="checkbox" name="intake-symptom" value="${s}"><span class="checkbox-custom"></span><span class="checkbox-text">${s}</span></label>`).join('')}
+        <label class="checkbox-option"><input type="checkbox" name="intake-symptom" value="other" id="other-check"><span class="checkbox-custom"></span><span class="checkbox-text">Other</span></label>
+      </div>
+      <input type="text" class="other-input" id="other-input" placeholder="Describe other symptoms…">
+    </div>
+    <div class="intake-section">
+      <div class="intake-label">What brought you here today?</div>
+      <textarea class="intake-textarea" id="brought-here" placeholder="Share as much or as little as you'd like…" rows="2"></textarea>
+    </div>
+    <div class="intake-error" id="intake-error"></div>
+    <button class="intake-submit" id="intake-submit">Let's dig in →</button>
+  `;
+
+  msgWrap.appendChild(av);
+  msgWrap.appendChild(card);
+  msgsEl.appendChild(msgWrap);
+  scrollBottom();
+
+  card.querySelector('#other-check').addEventListener('change', e => {
+    card.querySelector('#other-input').style.display = e.target.checked ? 'block' : 'none';
+  });
+
+  card.querySelector('#intake-submit').addEventListener('click', () => {
+    const age    = card.querySelector('input[name="intake-age"]:checked')?.value;
+    const cycle  = card.querySelector('input[name="intake-cycle"]:checked')?.value;
+    const checks = [...card.querySelectorAll('input[name="intake-symptom"]:checked')];
+    const otherText = card.querySelector('#other-input').value.trim();
+    const symptoms = checks.map(c => c.value === 'other' ? (otherText || null) : c.value).filter(Boolean);
+    const broughtHere = card.querySelector('#brought-here').value.trim();
+    const errEl = card.querySelector('#intake-error');
+
+    if (!age || !cycle || symptoms.length === 0) {
+      errEl.textContent = 'Please select your age range, cycle status, and at least one symptom.';
+      return;
+    }
+
+    // Tear down form
+    msgWrap.remove();
+
+    // Show user summary bubble
+    const summaryLines = [`Age: ${age}  ·  ${cycle}`, `Symptoms: ${symptoms.join(', ')}`, broughtHere ? `What brought me here: ${broughtHere}` : null].filter(Boolean).join('\n');
+    renderBubble('user', summaryLines);
+
+    // Push to history and call API
+    const contextMsg = `My details — Age range: ${age}. Cycle status: ${cycle}. Symptoms: ${symptoms.join(', ')}.${broughtHere ? ` What brought me here today: ${broughtHere}` : ''}`;
+    history.push({ role: 'user', content: contextMsg });
+
+    // Wire chat input first
+    wireUpChat();
+    const sendBtn = document.getElementById('sendBtn');
+    isStreaming = true;
+    sendBtn.disabled = true;
+    showTyping();
+
+    callAPI(history).then(reply => {
+      hideTyping();
+      history.push({ role: 'assistant', content: reply });
+      renderBubble('assistant', reply);
+      summaryBtn.disabled = false;
+      isStreaming = false;
+      sendBtn.disabled = false;
+      document.getElementById('chatInput').focus();
+    }).catch(err => {
+      hideTyping();
+      showError('Something went wrong connecting. Please try again.');
+      console.error(err);
+      isStreaming = false;
+      sendBtn.disabled = false;
+    });
+  });
+}
+
+buildIntakeForm();
+</script>
+</body>
+</html>
