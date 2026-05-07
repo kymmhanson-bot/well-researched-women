@@ -148,7 +148,7 @@ If input is unclear or unrelated to a health concern, respond gently: "I am not 
 
 // ── state ─────────────────────────────────────────────────────────────────────
 // ── config ── add your API key here ──────────────────────────────────────────
-const API_KEY = 'YOUR_API_KEY_HERE'; // ← paste your Anthropic API key here
+const API_KEY = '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 '; // ← paste your Anthropic API key here
 
 const msgsEl     = document.getElementById('msgs');
 const summaryBtn = document.getElementById('summaryBtn');
@@ -210,7 +210,7 @@ function hideTyping() {
 
 // ── API ───────────────────────────────────────────────────────────────────────
 async function callAPI(messages) {
-  if (!API_KEY || API_KEY === 'YOUR_API_KEY_HERE') {
+  if (!API_KEY || API_KEY === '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 ') {
     throw new Error('API key not configured. Please add your Anthropic API key.');
   }
   const res = await fetch('https://api.anthropic.com/v1/messages', {
